@@ -5,7 +5,7 @@ use std::io::{self, Write};
 use std::thread;
 use std::time::Duration;
 
-const DEFAULT_PATH: &str = "/run/readbs/airplane.json";
+const DEFAULT_PATH: &str = "/run/readsb/aircraft.json";
 const REFRESH_INTERVAL: Duration = Duration::from_secs(2);
 
 
