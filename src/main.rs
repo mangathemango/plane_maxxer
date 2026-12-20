@@ -92,8 +92,7 @@ fn render_aircraft(data: &Value) {
         let squawk = display_value(plane.get("squawk")).unwrap_or_else(|| "----".to_owned());
 
         println!("  {:02}. {}  ({})", index + 1, callsign, hex);
-        println!("      Altitude: {altitude} ft   Speed: {speed} kt   Heading: {heading} deg");
-        println!("      Squawk: {squawk}");
+        println!("      Altitude: {altitude} ft   Speed: {speed} kt   Heading: {heading} deg    Squawk: {squawk}");
         println!();
     }
 }
