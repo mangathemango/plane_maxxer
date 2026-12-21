@@ -1,6 +1,4 @@
-use plane_maxxer::telemetery::readsb::ReadsbFeed;
-use serde_json::Value;
-use std::fmt::Display;
+use plane_maxxer::aircraft::telemetery::readsb::ReadsbFeed;
 use std::fs;
 use std::io::{self, Write};
 use std::thread;
