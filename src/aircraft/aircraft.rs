@@ -1,3 +1,32 @@
+/// Distance measured in feet.
+pub type Feet = f64;
+/// Speed measured in knots.
+pub type Knots = f64;
+/// Mach ratio.
+pub type MachNumber = f64;
+/// Angle measured in degrees.
+pub type Degrees = f64;
+/// Angular rate measured in degrees per second.
+pub type DegreesPerSecond = f64;
+/// Vertical speed measured in feet per minute.
+pub type FeetPerMinute = f64;
+/// Pressure measured in hectopascals.
+pub type Hectopascals = f64;
+/// Latitude measured in decimal degrees.
+pub type Latitude = f64;
+/// Longitude measured in decimal degrees.
+pub type Longitude = f64;
+/// Distance measured in meters.
+pub type Meters = f64;
+/// Duration measured in seconds.
+pub type Seconds = f64;
+/// Signal power measured in dBFS.
+pub type DecibelsFullScale = f64;
+/// Temperature measured in degrees Celsius.
+pub type Celsius = f64;
+/// Unix timestamp measured in seconds since the epoch.
+pub type UnixTimestamp = f64;
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct AircraftTelemetery {
     pub hex: String,
@@ -5,32 +34,32 @@ pub struct AircraftTelemetery {
     pub flight: Option<String>,
 
     pub alt_baro: Option<Altitude>,
-    pub alt_geom: Option<f64>,
+    pub alt_geom: Option<Feet>,
 
-    pub gs: Option<f64>,
-    pub ias: Option<f64>,
-    pub tas: Option<f64>,
-    pub mach: Option<f64>,
-    pub track: Option<f64>,
-    pub track_rate: Option<f64>,
-    pub roll: Option<f64>,
-    pub mag_heading: Option<f64>,
-    pub true_heading: Option<f64>,
-    pub baro_rate: Option<f64>,
-    pub geom_rate: Option<f64>,
+    pub gs: Option<Knots>,
+    pub ias: Option<Knots>,
+    pub tas: Option<Knots>,
+    pub mach: Option<MachNumber>,
+    pub track: Option<Degrees>,
+    pub track_rate: Option<DegreesPerSecond>,
+    pub roll: Option<Degrees>,
+    pub mag_heading: Option<Degrees>,
+    pub true_heading: Option<Degrees>,
+    pub baro_rate: Option<FeetPerMinute>,
+    pub geom_rate: Option<FeetPerMinute>,
     pub squawk: Option<String>,
     pub emergency: Option<Emergency>,
     pub category: Option<String>,
-    pub nav_qnh: Option<f64>,
-    pub nav_altitude_mcp: Option<f64>,
-    pub nav_altitude_fms: Option<f64>,
-    pub nav_heading: Option<f64>,
+    pub nav_qnh: Option<Hectopascals>,
+    pub nav_altitude_mcp: Option<Feet>,
+    pub nav_altitude_fms: Option<Feet>,
+    pub nav_heading: Option<Degrees>,
     pub nav_modes: Option<Vec<NavMode>>,
-    pub lat: Option<f64>,
-    pub lon: Option<f64>,
+    pub lat: Option<Latitude>,
+    pub lon: Option<Longitude>,
     pub nic: Option<u8>,
-    pub rc: Option<f64>,
-    pub seen_pos: Option<f64>,
+    pub rc: Option<Meters>,
+    pub seen_pos: Option<Seconds>,
     pub version: Option<u8>,
     pub nic_baro: Option<u8>,
     pub nac_p: Option<u8>,
@@ -42,16 +71,16 @@ pub struct AircraftTelemetery {
     pub mlat: Option<Vec<String>>,
     pub tisb: Option<Vec<String>>,
     pub messages: Option<u64>,
-    pub seen: Option<f64>,
-    pub rssi: Option<f64>,
+    pub seen: Option<Seconds>,
+    pub rssi: Option<DecibelsFullScale>,
     pub alert: Option<bool>,
     pub spi: Option<bool>,
-    pub wd: Option<f64>,
-    pub ws: Option<f64>,
-    pub oat: Option<f64>,
-    pub tat: Option<f64>,
+    pub wd: Option<Degrees>,
+    pub ws: Option<Knots>,
+    pub oat: Option<Celsius>,
+    pub tat: Option<Celsius>,
     pub acas_ra: Option<serde_json::Value>,
-    pub gps_ok_before: Option<f64>,
+    pub gps_ok_before: Option<UnixTimestamp>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -93,7 +122,7 @@ impl From<String> for AircraftType {
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum Altitude {
-    Feet(f64),
+    Feet(Feet),
     Ground,
     Other(serde_json::Value),
 }
