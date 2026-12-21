@@ -58,7 +58,7 @@ fn render_aircrafts(feed: &ReadsbFeed) {
 
         println!("  {:02}. {}  ({})", index + 1, callsign, hex);
         println!(
-            "      Altitude: {altitude} ft   Speed: {speed} kt   Heading: {heading} deg    Squawk: {squawk}"
+            "      Altitude: {altitude}   Speed: {speed} kt   Heading: {heading} deg    Squawk: {squawk}"
         );
         println!();
     }
